@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+
+    <h1>Home Page</h1>
+    <p>Spring Boot Application connected to <b>PostgreSQL in Docker</b></p>
+
+    <h2>Items from Database (PostgreSQL)</h2>
+
+    <table border="1" cellpadding="5" cellspacing="0">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="item : ${items}">
+                <td th:text="${item.id}">1</td>
+                <td th:text="${item.name}">Name</td>
+                <td th:text="${item.description}">Description</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <br>
+
+    <h3>Add New Item</h3>
+    <form action="/home/add" method="post">
+        Name: <input type="text" name="name" required />
+        Description: <input type="text" name="description" required />
+        <button type="submit">Submit to PostgreSQL</button>
+    </form>
+
+    <br><hr><br>
+
+    <h3>Links:</h3>
+    <ul>
+        <li><a href="/api/hello" target="_blank">/api/hello</a></li>
+        <li><a href="/api/hello/second" target="_blank">/api/hello/second</a></li>
+        <li><a href="/swagger-ui.html" target="_blank">Swagger UI</a></li>
+        <li><a href="/actuator/health" target="_blank">Actuator Health</a></li>
+    </ul>
+
+</body>
+</html>
